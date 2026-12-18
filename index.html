@@ -2312,24 +2312,24 @@ function towerGate(){
   box(x,1.958,k,.18,.047,.18,rim)
   box(x,.196,k,.205,.212,.194,rim)
  }
- // One rigid leaf, rotating about a vertical hinge on the left as seen from the street.
- const hinge=z+gap/2,L=gap-.03
+ // One rigid leaf, rotating about a vertical hinge on the right as seen from the street. Local +Z points to the latch.
+ const hinge=z-gap/2,L=gap-.03
  const bars=new T.InstancedMesh(shapes.box,mat,24)
  bars.count=0;bars.receiveShadow=true
  function part(u,y,v,w,h,d,c){
   tmp.position.set(u,y,v);tmp.rotation.set(0,0,0);tmp.scale.set(w,h,d);tmp.updateMatrix()
   bars.setMatrixAt(bars.count,tmp.matrix);bars.setColorAt(bars.count++,new T.Color(c))
  }
- for(const v of [-.027,-L+.027])part(0,1.005,v,.058,1.734,.054,iron)
- for(const y of [.17,.44,1.59,1.84])part(0,y,-L/2,.054,.064,L,iron)
- for(let j=1;j<=7;j++)part(0,1,-L*j/8,.028,1.66,.028,iron)
- part(0,.99,-L+.104,.069,.306,.155,rim)
+ for(const v of [.027,L-.027])part(0,1.005,v,.058,1.734,.054,iron)
+ for(const y of [.17,.44,1.59,1.84])part(0,y,L/2,.054,.064,L,iron)
+ for(let j=1;j<=7;j++)part(0,1,L*j/8,.028,1.66,.028,iron)
+ part(0,.99,L-.104,.069,.306,.155,rim)
  for(const s of [-1,1]){
-  part(s*.064,1.063,-L+.117,.075,.04,.04,alloy)
-  part(s*.101,1.063,-L+.185,.034,.037,.187,alloy)
+  part(s*.064,1.063,L-.117,.075,.04,.04,alloy)
+  part(s*.101,1.063,L-.185,.034,.037,.187,alloy)
  }
  for(const y of [.31,1.015,1.7])cyl(x+.026,y,hinge,.039,.141,alloy)
- leaf.add(bars);leaf.position.set(x,0,hinge);leaf.rotation.y=-.77;scene.add(leaf)
+ leaf.add(bars);leaf.position.set(x,0,hinge);leaf.rotation.y=.77;scene.add(leaf)
  // The front wall is three metres behind the fence. Keep the lane beside it clear.
  const {x:bx,z:bz,depth:d,width:w}=lodge,pale=0xe2e1d9
  box(bx,.188,bz,d+.12,.19,w+.12,rim)
@@ -2362,14 +2362,14 @@ function towerGate(){
 function updateSideGate(){
  const {x:u,z:v,leaf}=wicket
  // Rest slightly ajar, swing out past 90 degrees before the walker reaches the threshold.
- leaf.rotation.y=-.77-.97*(1-smooth(2.13,5.15,dist(x,z,u,v)))
+ leaf.rotation.y=.77+.97*(1-smooth(2.13,5.15,dist(x,z,u,v)))
 }
 function sideBlocked(u,v){
  const {x,z,leaf,gap}=wicket
  if(u<84||u>92)return false
  if(Math.abs(u-lodge.x)<lodge.depth/2+.22&&Math.abs(v-lodge.z)<lodge.width/2+.22)return true
  if(Math.abs(u-x)<.31&&v>=-6.48&&Math.abs(v-z)>gap/2-.2)return true
- const dx=u-x,dz=v-leaf.position.z,s=-Math.sin(leaf.rotation.y),c=-Math.cos(leaf.rotation.y)
+ const dx=u-x,dz=v-leaf.position.z,s=Math.sin(leaf.rotation.y),c=Math.cos(leaf.rotation.y)
  const t=clamp(dx*s+dz*c,0,gap-.03)
  return Math.hypot(dx-s*t,dz-c*t)<.2
 }
