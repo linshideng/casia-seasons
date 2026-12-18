@@ -1138,7 +1138,7 @@ patch(-4,0,94,8,road,.06);patch(66,-88,61,6.53,road,.06)
 for(let [x,z,w,d] of [[42,54,6.2,107],[-51,39,7,80],[-41,61,19,7],[0,61,86,7],[3,-67,82,6],[24,-87,6,35],[9,117,163,6]])patch(x,z,w,d,road,.058)
 for(let i=-11;i<=11;i++){if(Math.abs(i)>1&&(i>1)){tree(93,i*9,7+rand()*4,.05);if(i%3===0)post(96,i*9)}}
 ring=true;for(let i=-10;i<=10;i++)if(Math.abs(i)>1)tree(130,i*10,9+rand()*4)
-for(let z=13;z<113;z+=6.3){box(86,.07,z,5.3,.02,.1,white);if(rand()<.7)car(86,z+2.83,pick([trim,steel,white,gun,0x9a382b]))}
+for(let z=13;z<113;z+=6.3){if(z>21)box(86,.07,z,5.3,.02,.1,white);if(rand()<.7){const color=pick([trim,steel,white,gun,0x9a382b]);if(z>21)car(86,z+2.83,color)}}
 for(let i=0;i<9;i++)car(-53+rand(),9+i*5.45,pick([steel,white,gun]))
 for(let i=0;i<20;i++){let x=-175+i*18
  for(let z of [-148,154]){let h=10+rand()*38;box(x,h*.5,z,16,h,21,pick([bone,0xb7bcbd,0xcccec6,0xd3cac0]));for(let j=4;j<h;j+=4)box(x,j,z,16.15,1.8,21.12,0x9dabb5)}}
@@ -1246,16 +1246,16 @@ function cycle(x,z,col){
 // View from the public pavement along the eastern edge.
 function eastGate(){
  const signZ=-78.85,signX=88.45
- flat(93.95,-57,5.15,136,.094,0xa0a1a1,true)
+ flat(93.95,-44,5.15,162,.094,0xa0a1a1,true)
  flat(65.7,-88,61.4,6.65,.101,0x777674)
  flat(37.4,-44.64,6.3,87.4,.123,0x737270)
  flat(21,-2,43,6,.085,0x89898a)
  
- for(let j=0;j<144;j++){
+ for(let j=0;j<199;j++){
  let Z=-83.4+j*.6
  patch(93.08,Z,.44,.593,0xd5ad6e,.11)
  for(let k=-1;k<=1;k++)box(93.08+k*.113,.118,Z,.032,.017,.475,0xffd58b)
- if(j%2===0&&Z< -6)curb(96.41,Z,.19,1.187)
+ if(j%2===0)curb(96.41,Z,.19,1.187)
  }
  for(let x of [93.45,94.05,94.65])patch(x,-83.3,.59,.43,0xf0c378,.114)
  for(let x of [93.55,95.24]){
@@ -2280,87 +2280,97 @@ function eastDetail(){
  }
 }
 
-// The tower-side entrance faces the street. The gate and the open footpath are separate.
+// Street side is +X. The wicket is just south of the rounded corner of the tower.
+const wicket={x:90,z:17.45,gap:1.32,leaf:new T.Group()}
+const lodge={x:wicket.x-3-1.15,z:wicket.z+2.04,depth:2.3,width:2}
 function towerGate(){
- const pale=0xe0dfd5,cap=0x657178,frame=0x82939a,paint=0xe5bf64
- flat(85.34,1.58,22.3,2.49,.135,0xc3bfb0,true,1.23)
- flat(70.95,-2.63,50.74,5.58,.116,0x878481)
- for(let j=0;j<7;j++)patch(94.51,-5+j*.77,1.54,.34,0xe0dfd2,.128)
- for(let j=0;j<18;j++)patch(84.53+j*.655,1.63,.645,.31,0xc09e5b,.146)
- for(let j=0;j<4;j++)patch(89.3+j*.33,1.63,.315,.76,paint,.15)
- // Pale guard booth and a shallow projecting roof, following the existing street reference.
- const bx=88.6,bz=5.11
- box(bx,.19,bz,3.49,.29,3.96,0x747879)
- box(bx,1.57,bz,3.21,2.89,3.72,pale)
- for(let k=0;k<5;k++)box(bx,.413+k*.143,bz,3.248,.012,3.75,0xb6b4ad)
- for(const s of [-1,1]){
-  const X=bx+s*1.635,Z=bz+s*1.88
-  for(let j=-1;j<=1;j++){
-   panel(X,1.808,bz+j*1.05,.063,1.36,.99,0x384e59)
-   panel(bx+j*.89,1.808,Z,.83,1.36,.07,0x40575f)
-  }
-  for(let y of [1.1,2.03,2.5]){
-   box(X,y,bz,.092,.056,3.22,alloy)
-   box(bx,y,Z,2.77,.056,.094,alloy)
-  }
-  box(X,.997,bz,.204,.096,3.41,cap)
-  box(bx,.997,Z,2.92,.096,.19,cap)
- }
- box(bx,2.982,bz,3.91,.305,4.48,pale)
- box(bx,3.173,bz,4.02,.112,4.56,cap)
- box(bx,3.253,bz,3.98,.048,4.51,concrete)
- box(89.13,2.908,1.85,2.47,.138,3.04,cap)
- box(89.13,2.807,1.85,2.23,.064,2.93,pale)
- for(const X of [88.47,89.77])box(X,2.762,1.72,.14,.027,1.48,white,0,light)
- for(const Z of [.366,3.079]){
-  box(90,1.52,Z,.32,2.83,.304,steel)
-  box(90.164,1.49,Z,.022,2.73,.216,alloy)
-  box(90.183,1.4,Z,.031,.28,.156,gun)
-  box(90.205,1.48,Z,.022,.028,.117,0x5ce1a1,0,light)
- }
- box(90.27,2.708,1.72,.216,.423,2.97,0x1c4644)
- sign(90.388,2.71,1.72,1.878,.336,half,'行 人 通 道  ↑','#fff4db')
- sign(90.27,2.682,5.1,3.04,.288,half,'中国科学院自动化研究所','#253a48')
- sign(90.27,.717,5.12,1.5,.288,half,'中关村东路 95 号','#f7f9f9','#2a4856')
- // Stainless expandable lattice, drive end and wheels on the vehicle lane.
- const x=89.95
- for(let z of [-5.86,-.18]){
-  box(x,.925,z,.586,1.59,.49,frame)
-  box(x,1.754,z,.607,.093,.516,gun)
-  box(x+.306,1.134,z,.034,.73,.391,gun)
-  for(const h of [.972,1.24])box(x+.329,h,z,.03,.105,.303,0xd56039)
- }
- for(let k=0;k<=12;k++){
-  const z=-5.625+k*.437
-  for(const s of [-1,1]){
-   const X=x+s*.172
-   cyl(X,.987,z,.024,1.298,alloy)
-   if(k<12){
-    blade(X,.405,z,X,1.327,z+.437,.019,frame)
-    blade(X,1.327,z,X,.405,z+.437,.019,alloy)
-    box(X,1.377,z+.217,.041,.049,.442,steel)
+ const {x,z,gap,leaf}=wicket,iron=0x283b41,rim=0x576668,stone=0xaaa9a1
+ flat(86.15,z,10.5,6.8,.091,0xbcbab1,true,1.38)
+ flat(68,-2.63,44,5.58,.116,0x878481)
+ // Leave a level threshold. Neither the old vehicle lane nor the canopy remains.
+ const post=.075
+ function fence(a,b){
+  const spans=Math.ceil((b-a)/2.55),stride=(b-a)/spans,m=(a+b)/2
+  box(x,.203,m,.28,.297,b-a,stone)
+  box(x,.368,m,.32,.054,b-a,rim)
+  for(const y of [.455,1.52,1.695])box(x,y,m,.047,.044,b-a,iron)
+  for(let i=0;i<spans;i++){
+   const k=a+i*stride
+   if(i){
+    box(x,1.066,k,.078,1.39,.078,iron)
+    box(x,1.785,k,.098,.05,.098,rim)
    }
-   if(k%2===0)add('cyl',X,.212,z,.094,.073,.094,gun,0,half)
-   if(k%3===0)box(X,.981,z,.054,.12,.067,paint)
+   const n=Math.ceil(stride/.17)
+   for(let j=1;j<n;j++)box(x,1.056,k+stride*j/n,.025,1.259,.025,iron)
   }
-  box(x,1.647,z,.41,.048,.058,cap)
-  box(x,.33,z,.41,.066,.066,steel)
  }
- for(let i=0;i<3;i++){
-  const z=8.45+i*2.6
-  box(90,.31,z,.367,.47,2.6,0x999a95)
-  for(const y of [.58,1.77,1.94])box(90,y,z,.05,.044,2.6,gun)
-  for(let j=-5;j<=5;j++)cyl(90,1.226,z+.237*j,.018,1.47,gun)
+ fence(-6.48,z-gap/2-post);fence(z+gap/2+post,110)
+ for(const s of [-1,1]){
+  const k=z+s*(gap/2+post)
+  box(x,1.011,k,.15,1.85,.15,iron)
+  box(x,1.958,k,.18,.047,.18,rim)
+  box(x,.196,k,.205,.212,.194,rim)
  }
- for(let z of [7.16,14.8,-6.22]){
-  box(90,1.163,z,.565,2.19,.58,0x8b8c87)
-  box(90,2.29,z,.65,.14,.67,cap)
+ // One rigid leaf, rotating about a vertical hinge on the left as seen from the street.
+ const hinge=z+gap/2,L=gap-.03
+ const bars=new T.InstancedMesh(shapes.box,mat,24)
+ bars.count=0;bars.receiveShadow=true
+ function part(u,y,v,w,h,d,c){
+  tmp.position.set(u,y,v);tmp.rotation.set(0,0,0);tmp.scale.set(w,h,d);tmp.updateMatrix()
+  bars.setMatrixAt(bars.count,tmp.matrix);bars.setColorAt(bars.count++,new T.Color(c))
  }
- shade(89.68,5.14,7.81,7.77,.143);shade(89.95,-2.91,1.43,8,.129)
+ for(const v of [-.027,-L+.027])part(0,1.005,v,.058,1.734,.054,iron)
+ for(const y of [.17,.44,1.59,1.84])part(0,y,-L/2,.054,.064,L,iron)
+ for(let j=1;j<=7;j++)part(0,1,-L*j/8,.028,1.66,.028,iron)
+ part(0,.99,-L+.104,.069,.306,.155,rim)
+ for(const s of [-1,1]){
+  part(s*.064,1.063,-L+.117,.075,.04,.04,alloy)
+  part(s*.101,1.063,-L+.185,.034,.037,.187,alloy)
+ }
+ for(const y of [.31,1.015,1.7])cyl(x+.026,y,hinge,.039,.141,alloy)
+ leaf.add(bars);leaf.position.set(x,0,hinge);leaf.rotation.y=-.77;scene.add(leaf)
+ // The front wall is three metres behind the fence. Keep the lane beside it clear.
+ const {x:bx,z:bz,depth:d,width:w}=lodge,pale=0xe2e1d9
+ box(bx,.188,bz,d+.12,.19,w+.12,rim)
+ box(bx,1.38,bz,d,2.31,w,pale)
+ for(let j=0;j<5;j++)box(bx,.403+j*.118,bz,d+.008,.012,w+.008,0xb6b8b1)
+ for(const s of [-1,1]){
+  const X=bx+s*d/2,Z=bz+s*w/2
+  for(const side of [-1,1]){
+   box(X,1.386,bz+side*(w/2-.035),.066,2.284,.079,rim)
+   panel(X,1.674,bz+side*.437,.058,1.21,.826,0x415967)
+   panel(bx+side*.51,1.674,Z,.968,1.21,.057,0x374e5c)
+  }
+  for(const h of [1.037,1.98,2.302]){
+   box(X,h,bz,.097,.045,w-.17,rim)
+   box(bx,h,Z,d-.17,.045,.097,rim)
+  }
+  box(X,.993,bz,.195,.067,w-.13,alloy)
+  box(bx,.993,Z,d-.13,.067,.16,alloy)
+ }
+ const doorZ=bz-w/2-.092
+ box(bx-.523,1.236,doorZ,.93,2.147,.065,rim)
+ box(bx-.523,1.67,doorZ-.046,.82,1.134,.031,0x3d5863)
+ box(bx-.523,.643,doorZ-.046,.82,.823,.031,concrete)
+ box(bx-.205,1.005,doorZ-.084,.145,.033,.062,alloy)
+ box(bx,2.545,bz,d+.33,.184,w+.33,pale)
+ box(bx,2.674,bz,d+.4,.084,w+.4,rim)
+ box(bx,2.735,bz,d+.32,.042,w+.32,concrete)
+ shade(bx,bz,4.4,4.1,.102)
+}
+function updateSideGate(){
+ const {x:u,z:v,leaf}=wicket
+ // Rest slightly ajar, swing out past 90 degrees before the walker reaches the threshold.
+ leaf.rotation.y=-.77-.97*(1-smooth(2.13,5.15,dist(x,z,u,v)))
 }
 function sideBlocked(u,v){
- if(u<86.58||u>90.71)return false
- return (u>89.32&&((v> -73.6&&v<.82)||(v>2.64&&v<15.4)))||(v>2.86&&v<7.37)
+ const {x,z,leaf,gap}=wicket
+ if(u<84||u>92)return false
+ if(Math.abs(u-lodge.x)<lodge.depth/2+.22&&Math.abs(v-lodge.z)<lodge.width/2+.22)return true
+ if(Math.abs(u-x)<.31&&v>=-6.48&&Math.abs(v-z)>gap/2-.2)return true
+ const dx=u-x,dz=v-leaf.position.z,s=-Math.sin(leaf.rotation.y),c=-Math.cos(leaf.rotation.y)
+ const t=clamp(dx*s+dz*c,0,gap-.03)
+ return Math.hypot(dx-s*t,dz-c*t)<.2
 }
 
 // Facade panels use a procedural reflection of sky and nearby roof lines
@@ -2755,8 +2765,8 @@ for(let type of ['pointerdown','wheel','keydown'])addEventListener(type,interrup
 const stops=[
  ['俯瞰',0,0,0,0],['东门',96.25,-88.08,-2.492,.126],['门内',78.4,-87.78,-1.62,.098],['林荫路',37.49,-58.2,-3.15,.139],
  ['自动化大厦',32,-3,-3.932,.533],['草坪',16.5,4.84,-pi,.083],['庭院',0,6,-pi,.355],['智能化大厦',-1,41,-3.1,.42],['大厅',-2,76.5,-pi,.108],
- ['广场回望',18.64,64.91,.379,.072],['转向楼间',34.1,61,1.124,.182],['玻璃连廊',42.59,67.75,3.07,.202],['连廊下',42.57,86.1,pi,.024],['大厦旁门',97.32,1.71,-half,.074]]
-const labels=[[89,3,-86],[63,49,63],[0,70,73],[90,3.25,1.71]]
+ ['广场回望',18.64,64.91,.379,.072],['转向楼间',34.1,61,1.124,.182],['玻璃连廊',42.59,67.75,3.07,.202],['连廊下',42.57,86.1,pi,.024],['大厦小门',95.1,wicket.z,-half,-.103]]
+const labels=[[89,3,-86],[63,49,63],[0,70,73],[wicket.x,2,wicket.z]]
 let cheap=false,quality=1;let place=0,mouse=null,heading=0,tilt=0,x=0,z=0,zoom=1,alpha=-.44,el=.52,trip=null,evening=false,prev=0,dx=0,dy=0,bob=0,feet=0,keys={},dirty=3
 const base=$('main'),canvas=$('view'),stick=$('stick'),knob=$('knob'),next=$('next'),dist=(a,b,c,d)=>Math.hypot(a-c,b-d),turn=a=>Math.atan2(Math.sin(a),Math.cos(a))
 function resize(){
@@ -2766,8 +2776,8 @@ function resize(){
 new ResizeObserver(resize).observe(base);resize()
 $('places').innerHTML=stops.slice(0,9).map(([title],i)=>'<button data-i="'+i+'"><i>0'+i+'</i>'+title+'</button>').join('')
 $('places').firstElementChild.style.gridRow='auto'
-$('places').insertAdjacentHTML('beforeend','<button data-i="13">大厦旁门</button>')
-$('captions').insertAdjacentHTML('beforeend','<button data-i="13">大厦旁门</button>')
+$('places').insertAdjacentHTML('beforeend','<button data-i="13">大厦小门</button>')
+$('captions').insertAdjacentHTML('beforeend','<button data-i="13">大厦小门</button>')
 // A constant-speed pass, with arc length in metres, no turn toward the south until the corner.
 const marks=[['门外',0],['门内',17.8],['弯前',47.7],['转弯',57.28],['球场',72.5],['东楼',84.7],['树荫',107.5],['楼前',131.1],['大厦',146.55]]
 const totalEast=marks.at(-1)[1], bendX=43.59,bendZ=-81.9,radius=6.1,straight=96.08-bendX
@@ -2843,7 +2853,7 @@ function tip(){
 function ui(){
  base.classList.toggle('walking',!!place)
  document.querySelectorAll('[data-i]').forEach(a=>a.classList.toggle('on',+a.dataset.i===place))
- $('badge').innerHTML='<small>'+String(place).padStart(2,'0')+'</small>'+['','中关村东路 · 东门','进门看东楼','林荫路','自动化大厦','CASIA 草坪','中央庭院','智能化大厦','智能化大厦 · 首层','广场回望东楼','转向楼间','玻璃连廊','连廊下','自动化大厦旁门'][place]
+ $('badge').innerHTML='<small>'+String(place).padStart(2,'0')+'</small>'+['','中关村东路 · 东门','进门看东楼','林荫路','自动化大厦','CASIA 草坪','中央庭院','智能化大厦','智能化大厦 · 首层','广场回望东楼','转向楼间','玻璃连廊','连廊下','自动化大厦小门'][place]
  $('film').textContent=place>=9?'重走实拍路线':'实拍路线'
  $('sync').hidden=place<9||place===13
  if(place>=9&&place<=12){const stamp=[3137,3155,3162,3170][place-9];$('sync').href='https://www.bilibili.com/video/BV1Ft4y1Q7Ev/?t='+stamp;$('sync').textContent='原片 '+Math.floor(stamp/60)+'∶'+String(stamp%60).padStart(2,'0')+' ↗'}
@@ -2857,7 +2867,7 @@ function ui(){
  $('marks').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===slow.k)))
  }
  tip()
- next.textContent=trip?'停下看看　Ⅱ':['','沿路走进去 →','拐入林荫路 →','走向自动化大厦 →','去看草坪 →','走向庭院 →','走向智能化大厦 →','走进大厅 →','回到全景 ↗','沿广场走 →','走向连廊 →','穿过连廊 →','回到东门 ↗','沿人行通道进园 →'][place]
+ next.textContent=trip?'停下看看　Ⅱ':['','沿路走进去 →','拐入林荫路 →','走向自动化大厦 →','去看草坪 →','走向庭院 →','走向智能化大厦 →','走进大厅 →','回到全景 ↗','沿广场走 →','走向连廊 →','穿过连廊 →','回到东门 ↗','从小门进园 →'][place]
  dirty=3
 }
 function arrive(i,fade=true){
@@ -2873,11 +2883,22 @@ function halt(){
 function go(){
  if(trip){halt();return}
  if(place===13){
-  const line=x>=90.71&&Math.abs(z-1.71)>.6?[[Math.max(x,91.52),1.71]]:[]
-  const way=[[x,z],...line,...[ [86,1.71],[77,1.71],[64,.1],[40,0] ].filter(([u])=>u<x-.3),[32,-3]]
+  const way=[[x,z]]
+  // Approach the opening squarely, then walk around the tower's rounded corner.
+  if(x>=wicket.x+.31&&Math.abs(z-wicket.z)>.3)way.push([Math.max(x,92),wicket.z])
+  if(x>=wicket.x-.31)way.push([89,wicket.z])
+  if(x>84.4&&z>18.24&&x<89.69)way.push([x>87.2?87.6:83.7,wicket.z])
+  if(x>=84.4||z>13.6){
+   if(z>13.6||x>=89.69){
+    if(x>84.4)way.push([84.4,wicket.z])
+    way.push([83.1,16.95],[82.35,15.55])
+   }
+   way.push([82.35,4.2])
+  }
+  way.push(...[[81,2.4],[78,1.55],[65,.4],[40,0]].filter(([u])=>u<x-.3),[32,-3])
   const lengths=way.slice(1).map(([a,b],i)=>dist(a,b,...way[i]))
   const length=lengths.reduce((a,b)=>a+b,0)
-  trip={way,length,lengths,i:4,side:true,heading,tilt,start:performance.now(),duration:Math.max(3000,length*248)}
+  trip={way,length,lengths,i:4,side:true,heading,tilt,start:performance.now(),duration:Math.max(3000,length*222)}
   ui();return
  }
  if(place===12){arrive(1);return}
@@ -2906,13 +2927,14 @@ function advance(t){
  x=a[0]+(b[0]-a[0])*q;z=a[1]+(b[1]-a[1])*q
  let start=clamp(progress*3.8,0,1),end=clamp((progress-.55)*2.22,0,1)
  let middle=[0,0,-half,-half,-pi,-2.04,-1.53,-pi,-pi,0,1.01,1.742,pi][m.i]
- if(m.side){middle=-half;end=smooth(.72,1,progress)}
+ if(m.side){middle=-half+half*smooth(0,1,(85.45-x)/3.1)*smooth(1.45,5.2,z);start=smooth(0,.135,progress);end=smooth(.72,1,progress)}
  if(m.i===3){end=clamp((x<44?(44-x+Math.max(0,z+88))/12:0),0,1);end=end*end*(3-2*end)}
  if(m.i===10)start=clamp((progress-.185)*1.62,0,1)
  if(m.i===11)end=clamp((progress-.295)*2.41,0,1)
  heading=m.heading+turn(middle-m.heading)*start+turn(stops[m.i][3]-middle)*end
  let mid=[0,0,.048,.058,.14,.06,.09,.4,.056,0,.117,.166,.115][m.i]
  tilt=m.tilt+(mid-m.tilt)*start+(stops[m.i][4]-mid)*end
+ if(m.side)tilt=m.tilt+(-.066-m.tilt)*start+(stops[4][4]+.066)*end
  if(m.i===8)tilt*=1-clamp((z-50)/13,0,1)*.78*(1-end)
  bob=.029*Math.sin(progress*m.length*1.68)*Math.sin(progress*pi)
  if(progress>=1){
@@ -2956,13 +2978,14 @@ function manual(dt){
  let X=x+speed*(f*Math.sin(heading)+r*Math.cos(heading)),Z=z+speed*(-f*Math.cos(heading)+r*Math.sin(heading))
  if(!hit(X,z))x=X;if(!hit(x,Z))z=Z
  feet+=speed;bob=Math.sin(feet*3.1)*.034
- let now=x>44&&z> -6.5&&z<13.6?13:x>35&&z>64?(z>82?12:11):place>=9&&z>52&&x>10?(x>28?10:9):z>72?8:z>27&&x<35?7:x>86?1:z< -79&&x>32?2:z< -8?3:x>23?4:x>7?5:6
+ let now=x>44&&z> -6.5&&(z<13.6||x>=80&&z<23.5)?13:x>35&&z>64?(z>82?12:11):place>=9&&z>52&&x>10?(x>28?10:9):z>72?8:z>27&&x<35?7:x>86?1:z< -79&&x>32?2:z< -8?3:x>23?4:x>7?5:6
  if(now!==place){place=now;ui()}
 }
 function draw(t){
  let dt=Math.min(.16,(t-prev)/1000);prev=t
  recall.step(t);if(place){
  if(slow)runPass(dt);else if(trip)advance(t);else manual(dt)
+ updateSideGate()
  gateLeaf.scale.z=.012+.988*clamp((x-90.83)/5.24,0,1)
  let gate=place===1?clamp((x-89)/7,0,1):0
  cam.fov=slow?clamp((cam.aspect<.91?69+10*smooth(125,totalEast,slow.d):56+9*clamp((96-x)/13,0,1)+9*smooth(125,totalEast,slow.d))*zoom,38,95):clamp((cam.aspect<.91?83+gate*6:68-gate*14-(place===9?21*clamp((32-x)/11,0,1):0))*zoom,38,95)
