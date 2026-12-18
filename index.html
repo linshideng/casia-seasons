@@ -2281,11 +2281,12 @@ function eastDetail(){
 }
 
 // Street side is +X. The wicket is just south of the rounded corner of the tower.
-const wicket={x:90,z:17.45,gap:1.32,leaf:new T.Group()}
-const lodge={x:wicket.x-3-1.15,z:wicket.z+2.04,depth:2.3,width:2}
+const wicket={x:90,z:21.1,gap:1.32,leaf:new T.Group()}
+// Scene anchor: keep the booth fixed when repositioning the opening.
+const lodge={x:85.85,z:19.49,depth:2.3,width:2}
 function towerGate(){
  const {x,z,gap,leaf}=wicket,iron=0x283b41,rim=0x576668,stone=0xaaa9a1
- flat(86.15,z,10.5,6.8,.091,0xbcbab1,true,1.38)
+ flat(86.15,z-.75,10.5,6.8,.091,0xbcbab1,true,1.38)
  flat(68,-2.63,44,5.58,.116,0x878481)
  // Leave a level threshold. Neither the old vehicle lane nor the canopy remains.
  const post=.075
@@ -2887,14 +2888,16 @@ function go(){
   // Approach the opening squarely, then walk around the tower's rounded corner.
   if(x>=wicket.x+.31&&Math.abs(z-wicket.z)>.3)way.push([Math.max(x,92),wicket.z])
   if(x>=wicket.x-.31)way.push([89,wicket.z])
-  if(x>84.4&&z>18.24&&x<89.69)way.push([x>87.2?87.6:83.7,wicket.z])
-  if(x>=84.4||z>13.6){
-   if(z>13.6||x>=89.69){
-    if(x>84.4)way.push([84.4,wicket.z])
-    way.push([83.1,16.95],[82.35,15.55])
-   }
-   way.push([82.35,4.2])
+  // The booth stays on the north side of the new opening. Clear its back wall before turning.
+  if(x>=89.69||z>lodge.z+lodge.width/2){
+   if(x>88.5)way.push([88.5,wicket.z+.23])
+   if(x>84.4)way.push([84.4,wicket.z+.23])
+   if(x>83.1)way.push([83.1,wicket.z-.24])
+   way.push([82.35,wicket.z-1.6])
+  }else if(x>lodge.x+lodge.depth/2&&z>lodge.z-lodge.width/2-.3){
+   way.push([87.68,lodge.z-lodge.width/2-.5])
   }
+  if(x>=84.4||z>13.6)way.push([82.35,4.2])
   way.push(...[[81,2.4],[78,1.55],[65,.4],[40,0]].filter(([u])=>u<x-.3),[32,-3])
   const lengths=way.slice(1).map(([a,b],i)=>dist(a,b,...way[i]))
   const length=lengths.reduce((a,b)=>a+b,0)
@@ -2978,7 +2981,7 @@ function manual(dt){
  let X=x+speed*(f*Math.sin(heading)+r*Math.cos(heading)),Z=z+speed*(-f*Math.cos(heading)+r*Math.sin(heading))
  if(!hit(X,z))x=X;if(!hit(x,Z))z=Z
  feet+=speed;bob=Math.sin(feet*3.1)*.034
- let now=x>44&&z> -6.5&&(z<13.6||x>=80&&z<23.5)?13:x>35&&z>64?(z>82?12:11):place>=9&&z>52&&x>10?(x>28?10:9):z>72?8:z>27&&x<35?7:x>86?1:z< -79&&x>32?2:z< -8?3:x>23?4:x>7?5:6
+ let now=x>44&&z> -6.5&&(z<13.6||x>=80&&z<wicket.z+4.5)?13:x>35&&z>64?(z>82?12:11):place>=9&&z>52&&x>10?(x>28?10:9):z>72?8:z>27&&x<35?7:x>86?1:z< -79&&x>32?2:z< -8?3:x>23?4:x>7?5:6
  if(now!==place){place=now;ui()}
 }
 function draw(t){
