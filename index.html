@@ -1120,6 +1120,9 @@ function car(x,z,c){
  for(let s of [-1,1])add('cyl',x+a*.9,.4,z+s*1.41,.34,.22,.34,0x202838,0,half)}
  shade(x,z,3.6,6.2)
 }
+// The western verge has an open junction at the south edge of the court.
+const westVerge=[[-58.47,2.78],...[-49,-36,-23,-10].map(z=>[z,9.9])]
+const atCourtRoad=z=>Math.abs(z+62.86)<2.92
 // Site coordinates scaled from the published general plan. +x east, +z south.
 ring=true;patch(0,0,790,790,0xa2b398,-.09)
 ring=false
@@ -1252,7 +1255,7 @@ function eastGate(){
  let Z=-83.4+j*.6
  patch(93.08,Z,.44,.593,0xd5ad6e,.11)
  for(let k=-1;k<=1;k++)box(93.08+k*.113,.118,Z,.032,.017,.475,0xffd58b)
- if(j%2===0)curb(96.41,Z,.19,1.187)
+ if(j%2===0&&Z< -6)curb(96.41,Z,.19,1.187)
  }
  for(let x of [93.45,94.05,94.65])patch(x,-83.3,.59,.43,0xf0c378,.114)
  for(let x of [93.55,95.24]){
@@ -1347,11 +1350,11 @@ function eastGate(){
  patch(x,z,1.53,1.65,0x675b46,.16)
  crown(x,z,z===-36?8.6:7+rand()*2.8,.17,z===-11)
  }
- for(let z of [-63.7,-55.2,-43.6,-35.5,-23.3,-14.8,-8.8]){
+ for(let z of [-66.1,-55.2,-43.6,-35.5,-23.3,-14.8,-8.8]){
  crown(31.42,z,8.9+rand()*3.8,.17,z===-55.2||z===-14.8)
  }
  for(let z of [-60,-32,-13])post(33.64,z)
- for(let z of [-62,-49,-36,-23,-10])shrub(32.82,z,1.12,9.9,.67,.166)
+ for(const [z,length] of westVerge)shrub(32.82,z,1.12,length,.67,.166)
  for(let z of [-75.2,-57,-35,-17])shrub(41.42,z,1.32,7.98,.48,.18)
 }
 
@@ -1516,7 +1519,7 @@ function approach(){
  for(let x of [3.3,8.4,21.4,27.6])crown(x,-65.69,(x===8.4||x===21.4?3.65:6.2)+rand()*1.19,.16,x===21.4)
  for(let x of [7,13,21,26.9])crown(x,-89,7.31+rand()*2,.14)
  for(let i=0;i<6;i++)car(75.9,-67+i*6.3,pick([gun,steel,white,trim]))
- for(let i=0;i<6;i++)crown(93.9,-49+i*10,6.4+1.1*rand(),.094)
+ for(let i=0;i<6;i++)crown(93.9,i===5?8.54:-49+i*10,6.4+1.1*rand(),.094)
  for(let i=0;i<6;i++)crown(79.2,-67+i*8.1,4.64+rand()*1.6,.14,i%2===0)
  // Plaza
  flat(4.79,61,60,15.2,.178,0xc9c1b7,true,5)
@@ -1631,7 +1634,7 @@ function lane(){
  flat(32.98,-41.97,2.51,72,.134,0x8d9f69)
  for(let j=0;j<78;j++){
  let Z=-4.81-j
- for(let X of [34.11,40.64])if(X<36||Z>-82)curb(X,Z,.18,.986,.21)
+ for(let X of [34.11,40.64])if(X<36?!atCourtRoad(Z):Z>-82)curb(X,Z,.18,.986,.21)
  }
  for(let x of [34.59,40.16])for(let j=0;j<7;j++){
  let Z=-77+11.65*j
@@ -2232,7 +2235,11 @@ function eastDetail(){
  for(let i=0;i<7;i++)box(43.92,.33+i*.071,z,.061,.024,.91,alloy)
  }
  // The side path and a planted strip run past the court toward the lawn.
- flat(17.3,-62.86,34.59,4.8,.158,0x878681)
+ flat(17.16,-62.86,34.14,4.8,.158,0x878681)
+ for(const side of [-1,1]){
+  curb(32.58,-62.86+side*2.47,2.92,.14,.204)
+  curb(34.04,-62.86+side*2.65,.16,.43,.204)
+ }
  flat(21.2,-33.3,24.96,54.3,.158,0x799449)
  flat(32.87,-74.71,2.44,14.27,.167,0xb5afa4,true,2.96)
  flat(21.62,-34.35,1.84,50,.172,0xb79c86,true,2.3)
@@ -2271,6 +2278,89 @@ function eastDetail(){
  const z=-6.7+j*.63
  if(x<40||z<-4.4)curb(x,z,.164,.622,.235)
  }
+}
+
+// The tower-side entrance faces the street. The gate and the open footpath are separate.
+function towerGate(){
+ const pale=0xe0dfd5,cap=0x657178,frame=0x82939a,paint=0xe5bf64
+ flat(85.34,1.58,22.3,2.49,.135,0xc3bfb0,true,1.23)
+ flat(70.95,-2.63,50.74,5.58,.116,0x878481)
+ for(let j=0;j<7;j++)patch(94.51,-5+j*.77,1.54,.34,0xe0dfd2,.128)
+ for(let j=0;j<18;j++)patch(84.53+j*.655,1.63,.645,.31,0xc09e5b,.146)
+ for(let j=0;j<4;j++)patch(89.3+j*.33,1.63,.315,.76,paint,.15)
+ // Pale guard booth and a shallow projecting roof, following the existing street reference.
+ const bx=88.6,bz=5.11
+ box(bx,.19,bz,3.49,.29,3.96,0x747879)
+ box(bx,1.57,bz,3.21,2.89,3.72,pale)
+ for(let k=0;k<5;k++)box(bx,.413+k*.143,bz,3.248,.012,3.75,0xb6b4ad)
+ for(const s of [-1,1]){
+  const X=bx+s*1.635,Z=bz+s*1.88
+  for(let j=-1;j<=1;j++){
+   panel(X,1.808,bz+j*1.05,.063,1.36,.99,0x384e59)
+   panel(bx+j*.89,1.808,Z,.83,1.36,.07,0x40575f)
+  }
+  for(let y of [1.1,2.03,2.5]){
+   box(X,y,bz,.092,.056,3.22,alloy)
+   box(bx,y,Z,2.77,.056,.094,alloy)
+  }
+  box(X,.997,bz,.204,.096,3.41,cap)
+  box(bx,.997,Z,2.92,.096,.19,cap)
+ }
+ box(bx,2.982,bz,3.91,.305,4.48,pale)
+ box(bx,3.173,bz,4.02,.112,4.56,cap)
+ box(bx,3.253,bz,3.98,.048,4.51,concrete)
+ box(89.13,2.908,1.85,2.47,.138,3.04,cap)
+ box(89.13,2.807,1.85,2.23,.064,2.93,pale)
+ for(const X of [88.47,89.77])box(X,2.762,1.72,.14,.027,1.48,white,0,light)
+ for(const Z of [.366,3.079]){
+  box(90,1.52,Z,.32,2.83,.304,steel)
+  box(90.164,1.49,Z,.022,2.73,.216,alloy)
+  box(90.183,1.4,Z,.031,.28,.156,gun)
+  box(90.205,1.48,Z,.022,.028,.117,0x5ce1a1,0,light)
+ }
+ box(90.27,2.708,1.72,.216,.423,2.97,0x1c4644)
+ sign(90.388,2.71,1.72,1.878,.336,half,'行 人 通 道  ↑','#fff4db')
+ sign(90.27,2.682,5.1,3.04,.288,half,'中国科学院自动化研究所','#253a48')
+ sign(90.27,.717,5.12,1.5,.288,half,'中关村东路 95 号','#f7f9f9','#2a4856')
+ // Stainless expandable lattice, drive end and wheels on the vehicle lane.
+ const x=89.95
+ for(let z of [-5.86,-.18]){
+  box(x,.925,z,.586,1.59,.49,frame)
+  box(x,1.754,z,.607,.093,.516,gun)
+  box(x+.306,1.134,z,.034,.73,.391,gun)
+  for(const h of [.972,1.24])box(x+.329,h,z,.03,.105,.303,0xd56039)
+ }
+ for(let k=0;k<=12;k++){
+  const z=-5.625+k*.437
+  for(const s of [-1,1]){
+   const X=x+s*.172
+   cyl(X,.987,z,.024,1.298,alloy)
+   if(k<12){
+    blade(X,.405,z,X,1.327,z+.437,.019,frame)
+    blade(X,1.327,z,X,.405,z+.437,.019,alloy)
+    box(X,1.377,z+.217,.041,.049,.442,steel)
+   }
+   if(k%2===0)add('cyl',X,.212,z,.094,.073,.094,gun,0,half)
+   if(k%3===0)box(X,.981,z,.054,.12,.067,paint)
+  }
+  box(x,1.647,z,.41,.048,.058,cap)
+  box(x,.33,z,.41,.066,.066,steel)
+ }
+ for(let i=0;i<3;i++){
+  const z=8.45+i*2.6
+  box(90,.31,z,.367,.47,2.6,0x999a95)
+  for(const y of [.58,1.77,1.94])box(90,y,z,.05,.044,2.6,gun)
+  for(let j=-5;j<=5;j++)cyl(90,1.226,z+.237*j,.018,1.47,gun)
+ }
+ for(let z of [7.16,14.8,-6.22]){
+  box(90,1.163,z,.565,2.19,.58,0x8b8c87)
+  box(90,2.29,z,.65,.14,.67,cap)
+ }
+ shade(89.68,5.14,7.81,7.77,.143);shade(89.95,-2.91,1.43,8,.129)
+}
+function sideBlocked(u,v){
+ if(u<86.58||u>90.71)return false
+ return (u>89.32&&((v> -73.6&&v<.82)||(v>2.64&&v<15.4)))||(v>2.86&&v<7.37)
 }
 
 // Facade panels use a procedural reflection of sky and nearby roof lines
@@ -2388,7 +2478,7 @@ for(let x of [-63,-52,-41,-30,-19,74]){crown(x,-6.1,6.6+rand()*2);if(x<0&&wallCl
 for(let j=0;j<4;j++){box(-2,7.68,75+j*5,.23,.1,3.5,white,0,light);box(-5,7.68,75+j*5,.23,.1,3.5,white,0,light)}
 for(let x of [-7.9,3.35]){for(let i=0;i<8;i++)box(x,i+.5,86,.861,.018,.9,0x85847c)}
 person(-4.2,88,0xb04f2b,.13);person(-4.9,88.6,0x22313c,.13)
-eastGate();administration();approach();alley()
+eastGate();administration();approach();alley();towerGate()
 for(let x of [-38,-21,-9,12])for(let i=-5;i<=5;i++){
  if((i<0&&(x===-21||x===-9))||i===0||(i>0&&(x===12||x===32))||x===32&&i===1||x===-9&&i===1||x===12&&i===1||x===-9&&i===5)continue
  crown(x+rand()*2-1,i*10+rand()*2,5.2+rand()*5)
@@ -2665,8 +2755,8 @@ for(let type of ['pointerdown','wheel','keydown'])addEventListener(type,interrup
 const stops=[
  ['俯瞰',0,0,0,0],['东门',96.25,-88.08,-2.492,.126],['门内',78.4,-87.78,-1.62,.098],['林荫路',37.49,-58.2,-3.15,.139],
  ['自动化大厦',32,-3,-3.932,.533],['草坪',16.5,4.84,-pi,.083],['庭院',0,6,-pi,.355],['智能化大厦',-1,41,-3.1,.42],['大厅',-2,76.5,-pi,.108],
- ['广场回望',18.64,64.91,.379,.072],['转向楼间',34.1,61,1.124,.182],['玻璃连廊',42.59,67.75,3.07,.202],['连廊下',42.57,86.1,pi,.024]]
-const labels=[[89,3,-86],[63,49,63],[0,70,73]]
+ ['广场回望',18.64,64.91,.379,.072],['转向楼间',34.1,61,1.124,.182],['玻璃连廊',42.59,67.75,3.07,.202],['连廊下',42.57,86.1,pi,.024],['大厦旁门',97.32,1.71,-half,.074]]
+const labels=[[89,3,-86],[63,49,63],[0,70,73],[90,3.25,1.71]]
 let cheap=false,quality=1;let place=0,mouse=null,heading=0,tilt=0,x=0,z=0,zoom=1,alpha=-.44,el=.52,trip=null,evening=false,prev=0,dx=0,dy=0,bob=0,feet=0,keys={},dirty=3
 const base=$('main'),canvas=$('view'),stick=$('stick'),knob=$('knob'),next=$('next'),dist=(a,b,c,d)=>Math.hypot(a-c,b-d),turn=a=>Math.atan2(Math.sin(a),Math.cos(a))
 function resize(){
@@ -2675,6 +2765,9 @@ function resize(){
 }
 new ResizeObserver(resize).observe(base);resize()
 $('places').innerHTML=stops.slice(0,9).map(([title],i)=>'<button data-i="'+i+'"><i>0'+i+'</i>'+title+'</button>').join('')
+$('places').firstElementChild.style.gridRow='auto'
+$('places').insertAdjacentHTML('beforeend','<button data-i="13">大厦旁门</button>')
+$('captions').insertAdjacentHTML('beforeend','<button data-i="13">大厦旁门</button>')
 // A constant-speed pass, with arc length in metres, no turn toward the south until the corner.
 const marks=[['门外',0],['门内',17.8],['弯前',47.7],['转弯',57.28],['球场',72.5],['东楼',84.7],['树荫',107.5],['楼前',131.1],['大厦',146.55]]
 const totalEast=marks.at(-1)[1], bendX=43.59,bendZ=-81.9,radius=6.1,straight=96.08-bendX
@@ -2728,7 +2821,7 @@ function runPass(dt){
 }
 $('east').onclick=()=>enterEast(place===1?0:place===2?17.8:place===3?62.5:131.1,true)
 function courtside(){
- arrive(3,false);x=21.2;z=-70.8;heading=.92;tilt=.094;dirty=2;ui()
+ arrive(3,false);x=21.2;z=-70.8;heading=.586;tilt=.006;dirty=2;ui()
 }
 $('court').onclick=courtside
 $('marks').innerHTML=marks.map(([n],i)=>'<button data-stop="'+i+'">'+n+'</button>').join('')
@@ -2750,10 +2843,10 @@ function tip(){
 function ui(){
  base.classList.toggle('walking',!!place)
  document.querySelectorAll('[data-i]').forEach(a=>a.classList.toggle('on',+a.dataset.i===place))
- $('badge').innerHTML='<small>'+String(place).padStart(2,'0')+'</small>'+['','中关村东路 · 东门','进门看东楼','林荫路','自动化大厦','CASIA 草坪','中央庭院','智能化大厦','智能化大厦 · 首层','广场回望东楼','转向楼间','玻璃连廊','连廊下'][place]
+ $('badge').innerHTML='<small>'+String(place).padStart(2,'0')+'</small>'+['','中关村东路 · 东门','进门看东楼','林荫路','自动化大厦','CASIA 草坪','中央庭院','智能化大厦','智能化大厦 · 首层','广场回望东楼','转向楼间','玻璃连廊','连廊下','自动化大厦旁门'][place]
  $('film').textContent=place>=9?'重走实拍路线':'实拍路线'
- $('sync').hidden=place<9
- if(place>=9){const stamp=[3137,3155,3162,3170][place-9];$('sync').href='https://www.bilibili.com/video/BV1Ft4y1Q7Ev/?t='+stamp;$('sync').textContent='原片 '+Math.floor(stamp/60)+'∶'+String(stamp%60).padStart(2,'0')+' ↗'}
+ $('sync').hidden=place<9||place===13
+ if(place>=9&&place<=12){const stamp=[3137,3155,3162,3170][place-9];$('sync').href='https://www.bilibili.com/video/BV1Ft4y1Q7Ev/?t='+stamp;$('sync').textContent='原片 '+Math.floor(stamp/60)+'∶'+String(stamp%60).padStart(2,'0')+' ↗'}
  base.classList.toggle('slow',!!slow);$('rail').hidden=!slow
  $('east').hidden=!!trip||!!slow||place<1||place>4
  $('east').textContent=place>=3?'沿路慢走':'东门慢走'
@@ -2764,7 +2857,7 @@ function ui(){
  $('marks').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===slow.k)))
  }
  tip()
- next.textContent=trip?'停下看看　Ⅱ':['','沿路走进去 →','拐入林荫路 →','走向自动化大厦 →','去看草坪 →','走向庭院 →','走向智能化大厦 →','走进大厅 →','回到全景 ↗','沿广场走 →','走向连廊 →','穿过连廊 →','回到东门 ↗'][place]
+ next.textContent=trip?'停下看看　Ⅱ':['','沿路走进去 →','拐入林荫路 →','走向自动化大厦 →','去看草坪 →','走向庭院 →','走向智能化大厦 →','走进大厅 →','回到全景 ↗','沿广场走 →','走向连廊 →','穿过连廊 →','回到东门 ↗','沿人行通道进园 →'][place]
  dirty=3
 }
 function arrive(i,fade=true){
@@ -2779,6 +2872,14 @@ function halt(){
 }
 function go(){
  if(trip){halt();return}
+ if(place===13){
+  const line=x>=90.71&&Math.abs(z-1.71)>.6?[[Math.max(x,91.52),1.71]]:[]
+  const way=[[x,z],...line,...[ [86,1.71],[77,1.71],[64,.1],[40,0] ].filter(([u])=>u<x-.3),[32,-3]]
+  const lengths=way.slice(1).map(([a,b],i)=>dist(a,b,...way[i]))
+  const length=lengths.reduce((a,b)=>a+b,0)
+  trip={way,length,lengths,i:4,side:true,heading,tilt,start:performance.now(),duration:Math.max(3000,length*248)}
+  ui();return
+ }
  if(place===12){arrive(1);return}
  if(place===8||!place){arrive(0);return}
  const i=place+1,goal=stops[i]
@@ -2805,6 +2906,7 @@ function advance(t){
  x=a[0]+(b[0]-a[0])*q;z=a[1]+(b[1]-a[1])*q
  let start=clamp(progress*3.8,0,1),end=clamp((progress-.55)*2.22,0,1)
  let middle=[0,0,-half,-half,-pi,-2.04,-1.53,-pi,-pi,0,1.01,1.742,pi][m.i]
+ if(m.side){middle=-half;end=smooth(.72,1,progress)}
  if(m.i===3){end=clamp((x<44?(44-x+Math.max(0,z+88))/12:0),0,1);end=end*end*(3-2*end)}
  if(m.i===10)start=clamp((progress-.185)*1.62,0,1)
  if(m.i===11)end=clamp((progress-.295)*2.41,0,1)
@@ -2815,11 +2917,12 @@ function advance(t){
  bob=.029*Math.sin(progress*m.length*1.68)*Math.sin(progress*pi)
  if(progress>=1){
  arrive(m.i,false)
- if(m.i<8||m.i>=10&&m.i<12){trip={i:m.i+1};waitUntil=t+1700;ui()}
+ if(!m.side&&(m.i<8||m.i>=10&&m.i<12)){trip={i:m.i+1};waitUntil=t+1700;ui()}
  }
 }
 function hit(X,Z){
  if(walkers.some(p=>p.visible&&dist(X,Z,p.position.x,p.position.z)<.51))return true
+ if(sideBlocked(X,Z))return true
  if(Z<69&&blockers.some(([u,v,r])=>Math.abs(u-X)<r&&Math.abs(v-Z)<r&&dist(u,v,X,Z)<r))return true
  if(X<33.39&&Z< -86.22||Z< -81.45&&Z> -83.37&&((X>45&&X<64.56)||X>79&&X<86))return true
  if(X<32.02&&Z> -86.8&&Z< -66.38){
@@ -2829,7 +2932,7 @@ function hit(X,Z){
  if(Z< -73.05&&Z> -78.24&&X>29.92)return true
  }
  if(Z< -5 && wallClearance(X,Z)<.32)return true
- if(X>31.9&&X<33.66&&Z> -66&&Z< -6&&[-62,-49,-36,-23,-10].some(k=>Math.abs(Z-k)<5.08))return true
+ if(X>31.9&&X<33.66&&Z> -66&&Z< -6&&westVerge.some(([k,len])=>Math.abs(Z-k)<len/2+.14))return true
  if(X>40.54&&X<42.18&&[-75.2,-57,-35,-17].some(k=>Math.abs(Z-k)<4.12))return true
  if(X< -46||X>114||Z< -91.29||Z>93.4&&X<36||Z>103.43)return true
  if(X>87.76&&X<91.91&&Z> -84.18&&Z< -5||X>87.7&&X<89.3&&Z> -85.94&&Z< -84||X>81&&X<89.3&&Z< -90.5)return true
@@ -2853,7 +2956,7 @@ function manual(dt){
  let X=x+speed*(f*Math.sin(heading)+r*Math.cos(heading)),Z=z+speed*(-f*Math.cos(heading)+r*Math.sin(heading))
  if(!hit(X,z))x=X;if(!hit(x,Z))z=Z
  feet+=speed;bob=Math.sin(feet*3.1)*.034
- let now=x>35&&z>64?(z>82?12:11):place>=9&&z>52&&x>10?(x>28?10:9):z>72?8:z>27&&x<35?7:x>86?1:z< -79&&x>32?2:z< -8?3:x>23?4:x>7?5:6
+ let now=x>44&&z> -6.5&&z<13.6?13:x>35&&z>64?(z>82?12:11):place>=9&&z>52&&x>10?(x>28?10:9):z>72?8:z>27&&x<35?7:x>86?1:z< -79&&x>32?2:z< -8?3:x>23?4:x>7?5:6
  if(now!==place){place=now;ui()}
 }
 function draw(t){
@@ -2890,7 +2993,7 @@ function draw(t){
 function loop(t){
  requestAnimationFrame(loop)
  let moving=slow?.run||trip||dx||dy||Object.values(keys).some(Boolean)
- if(!recall.busy()&&!tabby.busy(t)&&!tour.busy()&&!people.pulse(t)&&dirty<=0&&(!moving||waitUntil&&t<waitUntil))return
+ if(!recall.busy()&&!tabby.busy(t)&&!tour.busy()&&!people.pulse(t)&&!campusLife.pulse(t)&&dirty<=0&&(!moving||waitUntil&&t<waitUntil))return
  let needLow=!!(moving&&!waitUntil&&(soft||quality*quality*base.clientWidth*base.clientHeight>1550000))
  if(needLow!==cheap){cheap=needLow;R.setPixelRatio(cheap?Math.min(quality,Math.sqrt((soft?178000:1470000)/(base.clientWidth*base.clientHeight))):quality)}
  dirty=0;draw(t)
@@ -2935,7 +3038,7 @@ onblur=()=>{keys={};dx=dy=0;touches.clear();knob.style.transform='';dirty=2}
 $('film').onclick=()=>{arrive(9);trip={i:10};waitUntil=performance.now()+1950;ui()}
 function readBookmark(){
 const bookmark=location.hash.slice(1)||'east'
-arrive(bookmark==='gate'?1:/^(?:[0-9]|1[012])$/.test(bookmark)?Number(bookmark):0,false)
+arrive(bookmark==='side'?13:bookmark==='gate'?1:/^(?:[0-9]|1[012])$/.test(bookmark)?Number(bookmark):0,false)
 const tags=['east','inside','before','turn','court','wing','trees','front','tower']
  if(tags.includes(bookmark))enterEast(marks[tags.indexOf(bookmark)][1])
  if(bookmark==='after'||bookmark==='lane')enterEast(bookmark==='lane'?62.23:73.99)
@@ -2947,7 +3050,7 @@ requestAnimationFrame(loop)
 $('look').onclick=()=>{
  halt();keys={}
  let frame=$('photos').querySelector('iframe')
- const index=place===3?x<32||z<-66?15:z<-38?16:17:place===4&&slow?17:[0,0,5,6,8,9,11,12,14,11,8,13,13][place]
+ const index=place===3?x<32||z<-66?15:z<-38?16:17:place===4&&slow?17:[0,0,5,6,8,9,11,12,14,11,8,13,13,10][place]
  const open=()=>frame.contentWindow.show(index)
  if(!frame.srcdoc){frame.onload=open;frame.srcdoc=JSON.parse($('album').textContent)}
  else if(frame.contentWindow.show)open()
@@ -3115,7 +3218,7 @@ const sport=(()=>{
  return {frame,active:()=>!!saved,won:()=>unlocked}
 })()
 function playing(){return sport.active()}
-function onCampusFrame(t){sport.frame(t);recall.frame(t);tabby.frame(t);tour.frame(t);people.frame(t)}
+function onCampusFrame(t){sport.frame(t);recall.frame(t);tabby.frame(t);tour.frame(t);people.frame(t);campusLife.frame(t)}
 
 const makeSouvenir=(()=>{
  const card=$('card'),g=card.getContext('2d'),picture=document.createElement('canvas'),pad=$('nib'),ink=pad.getContext('2d')
@@ -4880,5 +4983,338 @@ const people=(()=>{
  $('saveHistory').onclick=exportStrip
  update()
  return {frame,busy,pulse}
+})()
+
+// Passers-by share a small set of instance buffers. Their local +Z is the direction of travel.
+const campusLife=(()=>{
+ const pools={},dummy=new T.Object3D(),vertical=V(0,1,0)
+ const flatMat=new T.MeshLambertMaterial(),Tau=2*pi
+ const group=new T.Group()
+ group.name='日常 · 路人与球场';scene.add(group)
+ function pool(name,geom,n,material=flatMat){
+  const mesh=new T.InstancedMesh(geom,material,n)
+  mesh.name=name;mesh.frustumCulled=false;mesh.receiveShadow=material===flatMat
+  mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
+  mesh.count=0;group.add(mesh);pools[name]=mesh
+ }
+ pool('orb',new T.SphereGeometry(1,14,10),460)
+ pool('box',new T.BoxGeometry(),190)
+ pool('joint',new T.CylinderGeometry(.83,1,1,10),310)
+ pool('ring',new T.TorusGeometry(1,.071,7,32),20)
+ pool('fine',new T.TorusGeometry(1,.021,6,32),18)
+ pool('shade',new T.PlaneGeometry(),70,sm)
+ const paint=new Map(),baseMatrix=new T.Matrix4(),world=new T.Matrix4()
+ function put(k,c,x,y,z,w,h,d,rx=0,ry=0,rz=0){
+  dummy.position.set(x,y,z);dummy.scale.set(w,h,d)
+  dummy.rotation.set(rx,ry,rz,'YXZ');dummy.updateMatrix()
+  render(k,c)
+ }
+ function render(k,c){
+  const m=pools[k],j=m.count++
+  m.setMatrixAt(j,world.multiplyMatrices(baseMatrix,dummy.matrix))
+  if(k!=='shade'){
+   if(!paint.has(c))paint.set(c,new T.Color(c))
+   m.setColorAt(j,paint.get(c))
+  }
+ }
+ function space(px,py,pz,yaw,scale=1,lean=0){
+  dummy.position.set(px,py,pz);dummy.rotation.set(0,yaw,lean,'YXZ')
+  dummy.scale.setScalar(scale);dummy.updateMatrix();baseMatrix.copy(dummy.matrix)
+ }
+ function rod(a,b,r,c){
+  const axis=b.clone().sub(a)
+  dummy.position.lerpVectors(a,b,.5);dummy.scale.set(r,axis.length(),r)
+  dummy.quaternion.setFromUnitVectors(vertical,axis.normalize());dummy.updateMatrix();render('joint',c)
+ }
+ function sphere(p,r,c){put('orb',c,p.x,p.y,p.z,r,r,r)}
+ function bend(a,b,len,pole){
+  const v=b.clone().sub(a),d=v.length()*.5
+  v.normalize();pole.addScaledVector(v,-v.dot(pole)).normalize()
+  return a.clone().lerp(b,.5).addScaledVector(pole,Math.sqrt(Math.max(.0004,len*len-d*d)))
+ }
+ function shadow(px,pz,w,h,y=.014){put('shade',0,px,y,pz,w,h,1,-half)}
+ const dark=0x233346,ink=0x292126,cream=0xfff4d8,rust=0xd54b30
+ // shirt, trousers, shoes, hair, skin, scale, detail
+ const styles=[
+ [0x217480,dark,cream,ink,0xf0b68c,1.01,'jersey'],
+ [0xf4c367,0x294260,cream,0x392b2a,0xde9972,.98,'jersey'],
+ [0xab3d32,0x212d3a,cream,ink,0xf1bf91,1.05,'jersey'],
+ [0xf2ede3,0x2b4b68,rust,ink,0xb67c59,1.02,'jersey'],
+ [0xe3a44b,0x254256,cream,0x28212b,0xffcca4,.96,'bike'],
+ [0x2d728c,0x283347,0xa23b31,ink,0xe7a77c,1,'bike'],
+ [0x477584,0x25334a,cream,0x211e21,0xf3b889,1.02,'specs'],
+ [0xc9553e,0x4c4551,cream,0x39282a,0xffcc99,.95,'tail'],
+ [0xf5e8c6,0x445767,0x232530,ink,0xf3bc89,.985,'bag'],
+ [0x57765c,0xdfc7a1,0x553631,0x292529,0xdeb18a,1.015,'bag'],
+ [0xe6ac58,0x345165,cream,0x613628,0xf3c99a,.94,'bun'],
+ [0x284968,0x30303c,cream,ink,0xeec295,1.04,'specs'],
+ [0x8c5c7a,0x242e3b,cream,0x352122,0xffc49a,.975,'tail']]
+ function human(id,hip,feet,hands,turnHead=0,pitch=0,bow=0,twist=0,angle=0){
+  const [shirt,pants,shoe,hair,skin,,kind]=styles[id],sport=kind==='jersey'
+  const shoulder=hip.clone().add(V(0,.39*Math.cos(bow),.39*Math.sin(bow)))
+  const mid=hip.clone().lerp(shoulder,.42)
+  put('orb',pants,hip.x,hip.y+.02,hip.z,.184,.12,.138)
+  put('orb',shirt,mid.x,mid.y+.033,mid.z,.213,.308,.15,bow,twist)
+  put('orb',shirt,shoulder.x,shoulder.y-.024,shoulder.z,.244,.108,.132,bow,twist)
+  const neck=shoulder.clone().add(V(0,.15,.017))
+  rod(shoulder,neck,.077,skin)
+  put('orb',sport?cream:shirt,shoulder.x,shoulder.y+.038,shoulder.z,.119,.043,.127,bow)
+  if(kind==='bag'||kind==='bike'){
+   put('orb',dark,mid.x,mid.y+.036,mid.z-.161,.176,.235,.096,bow)
+   put('box',0x916841,mid.x,mid.y+.01,mid.z-.25,.155,.076,.026,bow)
+  }
+  for(let j=0;j<2;j++){
+   const s=j?1:-1,f=feet[j],ankle=f.clone().add(V(0,.076,0))
+   const base=hip.clone().add(V(s*.105,0,0))
+   const knee=bend(base,ankle,.392,V(s*.16,0,1))
+   rod(base,knee,.094,pants);sphere(knee,sport?.065:.075,sport?skin:pants)
+   rod(knee,ankle,sport?.059:.072,sport?skin:pants)
+   if(sport)rod(ankle,ankle.clone().lerp(knee,.37),.056,cream)
+   put('orb',shoe,f.x,f.y+.044,f.z+.04,.077,.052,.144,angle*s)
+   put('orb',sport?shirt:0x353334,f.x,f.y+.013,f.z+.04,.078,.022,.143,angle*s)
+   if(sport||kind==='bag'||kind==='bike'){
+    rod(V(shoulder.x+.135*s,shoulder.y+.06,shoulder.z+.05),V(mid.x+.113*s,mid.y+.05,mid.z+.115),sport?.015:.022,sport?cream:dark)
+   }
+   const top=shoulder.clone().add(V(s*.204*Math.cos(twist),-.008,-s*.204*Math.sin(twist)))
+   const hand=hands[j],elbow=bend(top,hand,.292,V(s*.66,-1,-.81))
+   sphere(top,.084,sport?skin:shirt)
+   rod(top,elbow,sport?.064:.078,sport?skin:shirt)
+   sphere(elbow,sport?.051:.062,sport?skin:shirt)
+   rod(elbow,hand,sport?.054:.061,sport?skin:shirt)
+   sphere(hand,.059,skin)
+  }
+  // The face and hair share a local pivot, including when a walker turns to listen.
+  const parent=baseMatrix.clone()
+  dummy.position.copy(neck).add(V(0,.142,.012))
+  dummy.rotation.set(pitch,turnHead,.023*Math.sin(turnHead*2),'YXZ')
+  dummy.scale.setScalar(1);dummy.updateMatrix();baseMatrix.multiply(dummy.matrix)
+  put('orb',skin,0,0,0,.166,.197,.158)
+  put('orb',hair,0,.09,-.031,.181,.138,.162)
+  put('orb',hair,-.071,.115,.07,.123,.065,.095,0,0,.38)
+  put('orb',hair,.064,.132,.06,.121,.061,.098,0,0,-.32)
+  if(kind==='tail'||kind==='bun'){
+   put('orb',hair,0,.184,-.12,.09,.097,.106)
+   if(kind==='tail')put('orb',hair,0,-.061,-.183,.105,.219,.074,-.15)
+  }
+  if(kind==='bike'){
+   put('orb',cream,0,.139,-.016,.203,.13,.205)
+   for(const k of [-1,1]) put('orb',shirt,k*.067,.232,0,.025,.03,.132)
+   put('box',dark,0,.121,.145,.26,.014,.171,.08)
+  }
+  for(const s of [-1,1]){
+   put('orb',skin,s*.161,-.008,0,.027,.043,.026)
+   put('orb',ink,s*.063,.001,.147,.014,.022,.01)
+   if(kind==='specs')put('ring',ink,s*.066,0,.159,.053,.047,.05)
+  }
+  if(kind==='specs')put('box',ink,0,.004,.16,.031,.007,.007)
+  put('orb',skin,0,-.031,.158,.019,.016,.013)
+  put('orb',0x9c5044,0,-.078,.145,.031,.006,.006)
+  baseMatrix.copy(parent)
+ }
+ // Straight runs and semicircular turns, parameterised by distance, not frame count.
+ function loopPath(cx,cz,length,r,east,phase,speed,cast){
+  return {cx,cz,length,r,east,s:phase,speed,cast,side:0,time:phase*.23,velocity:speed}
+ }
+ const runs=[
+  loopPath(37.4,-39,58,1.97,false,45,3.54,[4]),
+  loopPath(44.7,-.06,74,1.33,true,65,3.33,[5]),
+  loopPath(37.46,-40,55,.88,false,12,1.03,[6,7,8]),
+  loopPath(65,-87.91,36,1.03,true,26,.94,[9,10]),
+  loopPath(60,1.35,44,1.47,true,39,1.08,[11,12])]
+ function path(p){
+  const {cx,cz,length:L,r,east}=p,halfway=L+pi*r,d=p.s%(2*halfway),u=d%halfway
+  const a=Math.max(0,(u-L)/r),sign=d<halfway?1:-1
+  const X=sign*(-r*Math.cos(a)),Z=sign*(Math.min(u,L)-L/2+r*Math.sin(a))
+  return [cx+(east?Z:X),cz+(east?-X:Z),a+(sign<0?pi:0)+(east?half:0)]
+ }
+ function stepFoot(phase,side){
+  const q=(phase+(side>0?.5:0))%1,t=clamp(q*2-1,0,1)
+  return V(side*.096,.095*Math.sin(pi*t),q<.5?.268-1.072*q:-.268*Math.cos(t*pi))
+ }
+ function stroll(id,d,t,partner){
+  const q=d/(1.072*styles[id][5])+id*.16,b=Tau*q
+  const hip=V(.027*Math.sin(b),.819-.018*Math.cos(2*b),0)
+  const feet=[stepFoot(q,-1),stepFoot(q,1)]
+  const chat=smooth(.07,.67,Math.sin(t*1.12+id*.87)),beat=Math.sin(t*4.3+id)
+  const hands=[-1,1].map(s=>{
+   const gest=s===partner?chat:0
+   return V(.263*s-gest*s*.064,.714+.08*gest+.23*gest+.047*beat*gest,
+            .068+.223*s*Math.cos(b)*(1-gest)+gest*(.25+.087*beat))
+  })
+  human(id,hip,feet,hands,partner*(.11+chat*.63),.025+.088*beat*chat,.034,.104*Math.cos(b),.12*Math.sin(b))
+  shadow(0,0,1.04,.88)
+ }
+ function ride(id,d,t){
+  const frame=id===4?0x158578:0xc14c28,rim=0x293333
+  const pedal=d*Tau/4.63
+  for(const s of [-1,1]){
+   const Z=s*.543
+   put('ring',rim,0,.332,Z,.312,.312,.312,0,half)
+   put('fine',0xb2c2c3,0,.332,Z,.292,.292,.292,0,half)
+   for(let j=0;j<9;j++){
+    const p=j*pi/9+d/.332,dy=.293*Math.cos(p),dz=.293*Math.sin(p)
+    rod(V(0,.332+dy,Z+dz),V(0,.332-dy,Z-dz),.004,0x7d8887)
+   }
+   rod(V(0,.332,Z),V(0,.335,0),.017,frame)
+   rod(V(0,.332,Z),V(0,.853,s===1?.39:-.188),.023,frame)
+   shadow(0,Z,.33,.59)
+  }
+  const crank=V(0,.335,0),seat=V(0,.934,-.188)
+  rod(crank,seat,.026,frame)
+  rod(crank,V(0,.779,.408),.031,frame)
+  rod(V(0,.77,-.164),V(0,.804,.40),.023,frame)
+  rod(V(0,.787,.411),V(0,1.104,.346),.02,steel)
+  rod(V(-.307,1.104,.324),V(.307,1.104,.324),.017,rim)
+  put('orb',rim,0,.927,-.18,.104,.037,.166)
+  put('box',0xf0d695,0,.913,.423,.096,.064,.064)
+  const feet=[-1,1].map(s=>{
+   const v=V(s*.121,.335+s*.164*Math.cos(pedal),s*.164*Math.sin(pedal))
+   rod(crank,v,.016,steel);put('box',rim,v.x,v.y,v.z,.137,.031,.067)
+   return v.add(V(0,.022,-.041))
+  })
+  const hands=[V(-.243,1.11,.325),V(.243,1.11,.325)]
+  human(id,V(.018*Math.sin(pedal),1.012,-.165),feet,hands,.067*Math.sin(t),.08,.46,.015*Math.cos(pedal))
+  shadow(0,0,.96,1.98)
+ }
+ function travel(p,dt){
+  const bike=p.cast.length===1
+  const [X,Z,a]=path(p),c=Math.cos(a),s=Math.sin(a)
+  // Yield on approach. A rider looks farther ahead than a walking group.
+  let drift=0,brake=1
+  function avoid(u,v,space){
+   const side=(u-X)*c-(v-Z)*s,fwd=(u-X)*s+(v-Z)*c
+   if(fwd< -1.5||fwd>(bike?6:3.6)||Math.abs(side)>space)return
+   const away=side>.01?-1:1
+   const amount=away*(space-Math.abs(side))*smooth(-1.5,-.1,fwd)*(1-smooth(1,bike?6:3.6,fwd))
+   if(Math.abs(amount)>Math.abs(drift))drift=amount
+   if(fwd>.25&&fwd<2.7)brake=Math.min(brake,bike?.56:.81)
+  }
+  const clearance=bike?.97:p.cast.length===3?1.56:1.15
+  if(bike)for(const other of runs){
+   if(other.cast.length===1)continue
+   const [ox,oz]=path(other)
+   avoid(ox,oz,other.cast.length===3?1.67:1.16)
+  }
+  avoid(x,z,clearance)
+  if(tabby.body.visible)avoid(tabby.at.x,tabby.at.z,clearance-.19)
+  for(const w of walkers)if(w.visible)avoid(w.position.x,w.position.z,clearance-.09)
+  const prevSide=p.side
+  p.side+=(drift-p.side)*(1-Math.exp(-dt*3.2))
+  const curve=Math.abs(Math.sin(a-(p.east?half:0)))
+  p.velocity+=(p.speed*brake*(1-curve*(bike?.54:.25))-p.velocity)*(1-Math.exp(-dt*3.3))
+  p.s+=dt*p.velocity;p.time+=dt
+  const yaw=a+clamp(Math.atan2(p.side-prevSide,Math.max(.001,p.velocity*dt)),-.34,.34)
+  for(let j=0;j<p.cast.length;j++){
+   const id=p.cast[j],side=p.side+(j-(p.cast.length-1)/2)*.835
+   const off=bike?0:.24*Math.sin(p.time*.79+j*1.85)+.07*j
+   let u=X+c*side+s*off,v=Z-s*side+c*off
+   // Keep evasive movements in the paved corridor.
+   if(!p.east)u=clamp(u,34.77,40.05)
+   else if(p.cz< -70)v=clamp(v,-90.66,-85.28)
+   else v=clamp(v,-3.95,3.97)
+   if(place&&dist(u,v,x,z)>(soft?31:49))continue
+   const level=surfaceY(u,v)
+   space(u,level,v,yaw,styles[id][5],bike?-.092*curve:0)
+   if(bike)ride(id,p.s,p.time)
+   else stroll(id,p.s,p.time,j===0?1:j===2?-1:j===1&&p.cast.length===3&&Math.sin(p.time*.77)>0?1:-1)
+  }
+ }
+ function surfaceY(u,v){
+  let top=.014
+  for(const [a,b,w,h,y] of paving)if(y>top&&Math.abs(a-u)<w*.5&&Math.abs(b-v)<h*.5)top=y
+  return top+.006
+ }
+ // Both half courts run a shooting drill. End points are hand positions in world space.
+ const ballMap=surface(256,128,(g,w,h)=>{
+  g.fillStyle='#e96d24';g.fillRect(0,0,w,h);g.strokeStyle='#482614';g.lineWidth=3
+  for(const y of [31,64,97]){
+   g.beginPath()
+   for(let x=0;x<=w;x++)g.lineTo(x,y+(y===64?0:14*Math.sin(x*4*pi/w)))
+   g.stroke()
+  }
+  for(let x of [64,192])g.fillRect(x,0,3,128)
+ })
+ pool('basketball',new T.SphereGeometry(.121,22,15),2,new T.MeshStandardMaterial({map:ballMap,roughness:.84}))
+ function parabola(from,to,t,duration){
+  const q=clamp(t/duration,0,1),p=from.clone().lerp(to,q)
+  p.y+=4.905*duration*duration*q*(1-q)
+  return p
+ }
+ function hoops(sign,t){
+  const rimX=15.25+12.43*sign,rimZ=-76.7
+  if(place&&dist(x,z,rimX,rimZ)>42)return
+  const A=sign>0?0:2,B=A+1
+  const q=t%7.3,playerX=rimX-4.65*sign
+  const at=(u,h,v=0)=>V(rimX+u*sign,h+.18,rimZ+sign*v)
+  const gathered=at(-4.26,1.1,-.09),release=at(-4.34,2.13,0)
+  const rim=at(0,3.05),catchAt=at(.224,1.64,.012),passFrom=at(-.065,1.24,1.04)
+  const lift=smooth(2.04,2.68,q),down=smooth(2.89,3.62,q)
+  const loaded=smooth(1.72,2.19,q)*(1-smooth(2.19,2.55,q))
+  const jump=.231*Math.sin(pi*clamp((q-2.34)/.59,0,1))
+  const reach=smooth(3.24,3.97,q)*(1-smooth(4.13,4.93,q))
+  const returnPass=smooth(5.22,5.55,q)*(1-smooth(5.61,6.19,q))
+  const reZ=1.22-.76*reach
+  let ball
+  if(q<2.04){
+   const u=(q/.68)%1
+   ball=at(-4.30,1.085-.961*4*u*(1-u),-.36+.27*smooth(1.59,2.04,q))
+  }else if(q<2.68)ball=gathered.clone().lerp(release,lift)
+  else if(q<3.74)ball=parabola(release,rim,q-2.68,1.06)
+  else if(q<3.996)ball=parabola(rim,catchAt,q-3.74,.256)
+  else if(q<5.55)ball=catchAt.clone().lerp(passFrom,1-reach)
+  else if(q<6.35)ball=parabola(passFrom,gathered,q-5.55,.8)
+  else ball=gathered.clone().lerp(at(-4.30,1.085,-.36),smooth(6.35,7.3,q))
+  const shooterYaw=sign*half
+  space(playerX,.185,rimZ,shooterYaw,1)
+  const bounce=q<2.04?Math.sin(q*Tau/.68):0
+  const hip=V(.034*bounce,.805-.198*loaded+jump-.04*Math.abs(bounce),-.072*loaded)
+  const hands=[-1,1].map(s=>{
+   const ready=V(s*.161,1.06,.365)
+   const follow=V(s*.112,1.86+jump,.282)
+   const h=ready.lerp(follow,lift*(1-down))
+   if(q<2.04&&s===1){
+    h.x=.15+.2*(1-smooth(1.59,2.04,q));h.y=.84+.54*Math.max(0,ball.y-.305);h.z=.35
+   }
+   if(s<0&&q<2.04)h.x-=.15*(1-smooth(1.66,2.04,q))
+   if(q>3.7)h.y-=.27*smooth(3.7,4.12,q)*(1-smooth(5.28,6.26,q))
+   return h
+  })
+  human(A,hip,[V(-.15,.006+jump,-.09),V(.15,.006+jump,.087)],hands,-.21*smooth(4,5,q),-.29*lift+.23*smooth(3.65,4.5,q),.16*loaded,.065*bounce)
+  shadow(0,0,1.14,.89)
+  // The rebounder steps under the basket, turns and sends a chest pass back.
+  const shift=Math.sin(reach*pi),yaw=-sign*half-.50-1.04*reach
+  space(rimX+.24*sign,.185,rimZ+sign*reZ,yaw,1)
+  const caught=smooth(3.68,3.998,q)*(1-smooth(5.55,5.82,q))
+  const elbows=[-1,1].map(s=>{
+   const home=V(s*.148,1.087+.504*reach+.15*returnPass,.32+.117*reach+.21*returnPass)
+   const dx=ball.x-(rimX+.24*sign),dz=ball.z-(rimZ+sign*reZ)
+   const hand=V(clamp(dx*Math.cos(yaw)-dz*Math.sin(yaw),-.06,.06)+s*.116,
+    clamp(ball.y-.20,1,1.68),clamp(dx*Math.sin(yaw)+dz*Math.cos(yaw),.24,.55))
+   return home.lerp(hand,caught)
+  })
+  human(B,V(.045*shift,.815-.08*shift,0),[V(-.157,.008+.085*shift,.132+.084*shift),V(.177,.008+.065*Math.abs(Math.sin(Tau*reach)),-.12-.05*shift)],elbows,-.08,-.34*reach,.13*returnPass)
+  shadow(0,0,1.15,.92)
+  space(ball.x,.185,ball.z,0)
+  put('basketball',0xffffff,0,ball.y-.185,0,1,1,1,q*6.15,0,sign*q*4)
+  shadow(0,0,.44,.44)
+ }
+ let last=0,clock=0,ticking=false
+ function frame(ms){
+  const dt=quietMotion.matches?0:clamp((ms-last)/1000,0,.107)
+  last=ms
+  group.visible=!playing()&&!recall.active()&&!tabby.watch()&&!base.classList.contains('atStop')&&!base.classList.contains('speaking')
+  ticking=false
+  if(!group.visible)return
+  clock+=dt
+  for(const m of Object.values(pools))m.count=0
+  for(const p of runs)travel(p,dt)
+  hoops(1,clock);hoops(-1,clock+3.51)
+  for(const m of Object.values(pools))if(m.count){
+   m.instanceMatrix.needsUpdate=true
+   if(m.instanceColor)m.instanceColor.needsUpdate=true
+  }
+  ticking=pools.orb.count>0&&!quietMotion.matches
+ }
+ return {frame,pulse:ms=>ticking&&ms-last>(place?40:90)&&!document.querySelector('dialog[open]')}
 })()
 </script></body></html>
