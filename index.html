@@ -3112,13 +3112,15 @@ const recall=(()=>{
  }
  function score(){$('savedCount').textContent=done.size+' / '+views.length}
  function clearMotion(){halt();onblur();keys={};assist=null;dirty=2}
+ const prints={"15": "thumbs/77030c51a63a71c94012.webp", "1": "thumbs/d3eeaabdfdb0cb54b3a5.webp", "9": "thumbs/ff5d309e41f916cefb5a.webp", "8": "thumbs/5bc7870b7f344ec4b27f.webp"}
  function list(){
  clearMotion()
  const rack=$('pickList');rack.replaceChildren()
  views.forEach(({name,i},n)=>{
  const btn=document.createElement('button')
  btn.innerHTML='<img alt=""><span>'+name+'<i>'+(done.has(i)?'✓':'0'+(n+1))+'</i></span>'
- btn.firstChild.src=data()[i][4]
+ btn.firstChild.onerror=()=>{btn.firstChild.onerror=null;btn.firstChild.src=data()[i][4]}
+ btn.firstChild.src=prints[i]||data()[i][4]
  btn.onclick=()=>{picker.close();start(n)}
  rack.append(btn)
  })
@@ -3132,7 +3134,7 @@ const recall=(()=>{
  arrive(v.place)
  ;[x,z,heading,tilt]=v.from
  $('hunt').hidden=false;base.classList.add('hunting')
- thumb.src=data()[v.i][4];$('caseTitle').textContent=v.name
+ thumb.src=prints[v.i]||data()[v.i][4];$('caseTitle').textContent=v.name
  $('num').textContent='0'+(n+1)+' / 04';$('guideText').textContent=v.hint
  dirty=3
  }
